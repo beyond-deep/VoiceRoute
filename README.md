@@ -72,13 +72,6 @@ VoiceRoute 需要较高权限才能创建虚拟音频路由，支持多种授权
 | ADB 无线调试 | 使用 Android 无线调试进行配对和连接 |
 | 系统/其他已授权环境 | 已通过系统或已有权限环境获得音频路由能力时可用 |
 
-无线调试流程遵循 Shizuku 风格的配对方式：
-
-- 配对服务在通知栏提供 6 位配对码输入框（RemoteInput）；
-- 配对端口和连接端口都使用本机回环地址过滤；
-- 配对成功后还需要在应用内再次点击“连接并继续”建立无线调试连接；
-- 普通手机使用通知栏配对；多屏/WSA 设备可使用应用内配对对话框兜底。
-
 ### 6. 无线调试高级选项
 
 无线调试卡片中的“高级选项”支持手动兜底：
@@ -203,4 +196,4 @@ VoiceRoute 的配对和连接是分开的两步：配对成功后需要返回应
 - 应用包名：`com.zhuansheng.app`
 - 最低系统：Android 12（API 31）
 - 目标 SDK：36
-- 主要技术：Kotlin / Jetpack Compose、Android Media3（ExoPlayer）、AudioRecord / AudioTrack、ADB 协议、Shizuku 风格无线调试配对、SPAKE2 原生配对库
+- 主要技术：Kotlin / Jetpack Compose、Android Media3（ExoPlayer）、AudioRecord / AudioTrack、ADB 协议、Shizuku 、SPAKE2 原生配对库
