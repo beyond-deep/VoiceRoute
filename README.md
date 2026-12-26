@@ -1,199 +1,197 @@
-# VoiceRoute 软件介绍
+VoiceRoute Software Introduction
 
-**VoiceRoute** 是一款运行在 Android 手机上的音频路由与虚拟麦克风工具。它可以把指定应用的声音或本地音频文件，伪装成麦克风输入提供给其他应用，并支持混合真实麦克风人声。
+VoiceRoute is an audio routing and virtual microphone tool running on Android phones. It can disguise the sound of specified apps or local audio files as microphone input for other apps, and supports mixing in real microphone voice.
 
-> 当前版本：2.0  
-> 包名：`com.zhuansheng.app`  
-> 系统要求：Android 12 及以上（minSdk 31）
-
----
-
-## 一、软件是做什么的
-
-很多应用只接受麦克风输入，例如语音通话、在线会议、录音、直播或游戏语音。VoiceRoute 的做法是建立一个系统可见的虚拟麦克风通道：
-
-1. 从指定应用或音频文件捕获声音；
-2. 按目标虚拟麦克风格式处理音频；
-3. 将声音写入虚拟麦克风；
-4. 其他应用打开麦克风时，就会收到 VoiceRoute 路由过去的声音。
-
-因此可以实现：
-
-- 把本地音乐、录音或视频声音送入麦克风；
-- 把某个应用播放的音频送入语音通话或录音；
-- 在应用声音中混入真实麦克风人声；
-- 同时通过手机扬声器监听原音频；
-- 在没有实体声卡或音频线的手机上完成软件级音频路由。
+Current version: 2.0
+Package name: com.zhuansheng.app
+System requirements: Android 12 and above (minSdk 31)
 
 ---
 
-## 二、主要功能
+1. What the Software Does
 
-### 1. 音频源选择
+Many apps only accept microphone input, such as voice calls, online meetings, recording, live streaming, or in-game voice chat. VoiceRoute's approach is to create a system-visible virtual microphone channel:
 
-- **应用音频**：选择手机中已安装的应用，捕获它播放的声音并路由到虚拟麦克风。
-- **文件音频**：选择本地音频文件，支持播放列表，按文件内容合成虚拟麦克风输入。
+1. Capture sound from a specified app or audio file;
+2. Process the audio according to the target virtual microphone format;
+3. Write the sound into the virtual microphone;
+4. When other apps open the microphone, they receive the audio routed by VoiceRoute.
 
-### 2. 虚拟麦克风与音频处理
+This enables you to:
 
-- 支持麦克风采样率与声道数的匹配设置。
-- 支持单声道/立体声等不同目标格式。
-- 支持 PCM16 与浮点 PCM 混音处理。
-- 播放文件时通过 Media3 音频处理链实时写入虚拟麦克风。
-- 应用音频模式通过 PCM 传输线程写入虚拟麦克风。
-
-### 3. 麦克风人声采集
-
-在“设置 → 播放”中可以开启 **麦克风人声采集**：
-
-- 使用手机真实麦克风采集用户人声；
-- 将人声与应用声音混合后再送入虚拟麦克风；
-- 会请求 `RECORD_AUDIO` 录音权限；
-- 支持应用切到后台后继续采集所需的麦克风前台服务类型；
-- 支持单声道麦克风采集，兼容不支持立体声 MIC 的设备。
-
-打开后，接收虚拟麦克风的应用会同时听到“源音频 + 你的声音”。
-
-### 4. 扬声器监听
-
-可以开启 **扬声器同时播放**：
-
-- 原音频继续送往虚拟麦克风；
-- 同时通过手机扬声器播放一份原音频；
-- 方便自己确认当前路由的声音内容。
-
-### 5. 权限提供方
-
-VoiceRoute 需要较高权限才能创建虚拟音频路由，支持多种授权方式：
-
-| 方式 | 说明 |
-|---|---|
-| Shizuku | 通过已安装的 Shizuku 授权 |
-| ADB 无线调试 | 使用 Android 无线调试进行配对和连接 |
-| 系统/其他已授权环境 | 已通过系统或已有权限环境获得音频路由能力时可用 |
-
-### 6. 无线调试高级选项
-
-无线调试卡片中的“高级选项”支持手动兜底：
-
-- **配对端口**：填写系统“使用配对码配对设备”弹窗显示的端口；
-- **6位配对码**：填写系统显示的 6 位配对码；
-- **配对并连接**：使用配对端口和配对码完成原生 SPAKE2 配对，然后继续连接；
-- **连接端口**：填写系统无线调试详情页显示的连接端口；
-- **使用连接端口连接**：跳过 mDNS 自动发现，直接用指定连接端口建立 ADB TLS 连接。
-
-高级选项仅建议在自动发现失败时使用；手动配对时请分屏显示系统设置和本页，并保持系统配对弹窗打开。
-
-### 7. 通知自定义
-
-- 支持自定义通知标题、艺术家、通知内容字段；
-- 支持调整通知显示方式，让音频播放状态更符合个人习惯。
-
-### 8. 界面设置
-
-- **语言**：中文 / English 切换。
-- **外观**：浅色 / 深色切换，默认浅色。
-- 深色主题使用低对比刺激的深灰色系：
-  - 背景基准色 `#121418`，不是纯黑；
-  - 主文字 `#E6E8EC`；
-  - 次要文字 `#A6ADB8`；
-  - 强调色 `#8AB4F8`；
-  - 表面层级从 `#121418` 逐级过渡到 `#252931`；
-  - 卡片使用淡淡的 1px 边框区分层级。
+· Send local music, recordings, or video audio into the microphone;
+· Send audio played by an app into a voice call or recording;
+· Mix real microphone voice into app audio;
+· Monitor the original audio through the phone speaker at the same time;
+· Perform software-level audio routing on phones without a physical sound card or audio cable.
 
 ---
 
-## 三、基本使用流程
+2. Main Features
 
-1. 安装并打开 VoiceRoute。
-2. 在开始页选择权限提供方：
-   - 已有 Shizuku：选择 Shizuku 并授权；
-   - 无线调试：点击“连接并继续”，在系统无线调试页面开启无线调试并完成配对；
-   - 配对成功后返回 VoiceRoute，再次点击“连接并继续”完成连接。
-3. 选择音频来源：
-   - 选择“应用”，再选择要捕获声音的应用；
-   - 或选择“文件”，再选择本地音频文件。
-4. 在“设置”中按需调整：
-   - 匹配采样率；
-   - 匹配声道；
-   - 输出格式；
-   - 扬声器同时播放；
-   - 麦克风人声采集；
-   - 主题和语言。
-5. 点击开始后，打开需要使用麦克风的目标应用，将其麦克风输入设为系统麦克风（VoiceRoute 的虚拟麦克风通道）。
+1. Audio Source Selection
 
-> 不同手机系统和目标应用的录音策略不同；如果目标应用没有识别到虚拟麦克风，请先确认权限提供方已成功激活，再检查目标应用的录音来源设置。
+· App audio: Select an installed app on the phone, capture the sound it plays, and route it to the virtual microphone.
+· File audio: Select local audio files, supports playlists, and synthesizes virtual microphone input from file content.
 
----
+2. Virtual Microphone and Audio Processing
 
-## 四、主要权限说明
+· Supports matching settings for microphone sample rate and channel count.
+· Supports different target formats such as mono/stereo.
+· Supports PCM16 and floating-point PCM mixing processing.
+· When playing files, writes to the virtual microphone in real time through the Media3 audio processing chain.
+· App audio mode writes to the virtual microphone through a PCM transfer thread.
 
-| 权限 | 用途 |
-|---|---|
-| `RECORD_AUDIO` | 麦克风人声采集 |
-| `CAPTURE_AUDIO_OUTPUT` | 捕获应用/系统音频 |
-| `MODIFY_AUDIO_ROUTING` | 音频路由与虚拟麦克风相关处理 |
-| `FOREGROUND_SERVICE` | 保持音频播放和路由在前台运行 |
-| `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | 媒体播放前台服务 |
-| `FOREGROUND_SERVICE_MICROPHONE` | 后台人声采集前台服务 |
-| `POST_NOTIFICATIONS` | 显示播放/配对通知 |
-| `INTERNET`、`ACCESS_NETWORK_STATE` | 无线调试和本地 ADB 连接 |
-| `QUERY_ALL_PACKAGES` | 显示可选择的音频来源应用列表 |
-| `moe.shizuku.manager.permission.API_V23` | 与 Shizuku 通信 |
+3. Microphone Voice Capture
 
----
+You can enable Microphone Voice Capture in "Settings → Playback":
 
-## 五、隐私与使用边界
+· Uses the phone's real microphone to capture the user's voice;
+· Mixes the voice with app audio before sending it to the virtual microphone;
+· Requests the RECORD_AUDIO recording permission;
+· Supports the microphone foreground service type required for continued capture after the app goes to the background;
+· Supports mono microphone capture, compatible with devices that do not support stereo MIC.
 
-- 音频捕获、混音和虚拟麦克风写入均在本机完成，不依赖云端音频服务。
-- 应用不提供账号体系，音频不会主动上传到远程服务器。
-- 网络权限主要用于无线调试配对和本机 ADB 连接。
-- 请仅在自己拥有或已获授权的设备、应用和音频内容上使用音频路由功能。
-- 请遵守当地法律法规以及目标应用的服务条款，不要将本工具用于未授权录音、冒充他人或其他违法用途。
+When enabled, apps receiving the virtual microphone will hear "source audio + your voice" at the same time.
 
----
+4. Speaker Monitoring
 
-## 六、常见问题
+You can enable Simultaneous Speaker Playback:
 
-### Q1：为什么无线调试配对后没有自动连接？
+· The original audio continues to be sent to the virtual microphone;
+· A copy of the original audio is also played through the phone speaker;
+· Makes it easy to confirm the content currently being routed.
 
-VoiceRoute 的配对和连接是分开的两步：配对成功后需要返回应用，再点击一次“连接并继续”，应用会单独发现无线调试连接端口并建立 TLS 连接。这样配对阶段只负责配对，不会误触发系统设备选择器。
+5. Permission Providers
 
-### Q2：为什么高级选项里要填两个端口？
+VoiceRoute requires elevated permissions to create virtual audio routing, and supports multiple authorization methods:
 
-系统无线调试页面会显示两个不同的端口：
+Method Description
+Shizuku Authorize through an installed Shizuku
+ADB Wireless Debugging Pair and connect using Android wireless debugging
+System/other authorized environment Available when audio routing capability has already been obtained through the system or an existing authorized environment
 
-- **配对端口**：在“使用配对码配对设备”弹窗里显示，用于 SPAKE2 配对；
-- **连接端口**：在无线调试详情页显示，用于 ADB TLS 连接。
+6. Wireless Debugging Advanced Options
 
-自动发现正常时不需要填写；只有在 mDNS 不可用或自动发现失败时才需要手动填写。
+The "Advanced Options" in the wireless debugging card support manual fallback:
 
-### Q3：为什么开启麦克风人声采集还是听不到自己的声音？
+· Pairing port: Enter the port shown in the system's "Pair device with pairing code" dialog;
+· 6-digit pairing code: Enter the 6-digit pairing code shown by the system;
+· Pair and connect: Use the pairing port and pairing code to complete native SPAKE2 pairing, then continue connecting;
+· Connection port: Enter the connection port shown on the system wireless debugging details page;
+· Connect using connection port: Skip mDNS auto-discovery and establish an ADB TLS connection directly with the specified connection port.
 
-请确认：
+Advanced options are only recommended when auto-discovery fails; when pairing manually, please display the system settings and this page in split screen, and keep the system pairing dialog open.
 
-1. 已授予 VoiceRoute 录音权限；
-2. 设置中的“麦克风人声采集”开关已打开；
-3. 应用前台服务正常启动；
-4. 目标应用正在使用 VoiceRoute 的虚拟麦克风，而不是手机自带的其他麦克风设备。
+7. Notification Customization
 
-若仍有问题，可通过系统日志查看 `AudioEnhancer`、`PcmTransferJob` 相关日志；不同品牌手机对后台麦克风和并发录音的限制不同。
+· Supports custom notification title, artist, and notification content fields;
+· Supports adjusting the notification display style to better match personal preferences for audio playback status.
 
-### Q4：设置里的深色模式为什么不是纯黑？
+8. Interface Settings
 
-深色主题使用近黑深灰 `#121418`、柔化灰白文字和逐级变亮的表面颜色，以减少纯黑背景与高对比文字带来的视觉疲劳，同时保证文字可读性。
-
-### Q5：语音/录音应用能否使用？
-
-取决于目标应用使用的录音来源和系统音频策略。VoiceRoute 会建立虚拟麦克风通道，但部分应用可能强制使用特定麦克风或启用硬件音频处理；这种情况下需要在目标应用或系统设置中调整录音来源。
+· Language: Chinese / English switch.
+· Appearance: Light / Dark switch, light by default.
+· The dark theme uses a low-contrast, eye-friendly dark gray palette:
+  · Background base color #121418, not pure black;
+  · Primary text #E6E8EC;
+  · Secondary text #A6ADB8;
+  · Accent color #8AB4F8;
+  · Surface levels transition progressively from #121418 to #252931;
+  · Cards use a subtle 1px border to distinguish levels.
 
 ---
 
-## 七、版本信息
+3. Basic Usage Flow
 
-- 软件名称：VoiceRoute
-- 当前版本：2.0
-- 应用包名：`com.zhuansheng.app`
-- 最低系统：Android 12（API 31）
-- 目标 SDK：36
-- 主要技术：Kotlin / Jetpack Compose、Android Media3（ExoPlayer）、AudioRecord / AudioTrack、ADB 协议、Shizuku 、SPAKE2 原生配对库
+1. Install and open VoiceRoute.
+2. On the start page, select a permission provider:
+   · If Shizuku is already available: select Shizuku and authorize;
+   · Wireless debugging: tap "Connect and Continue", enable wireless debugging on the system wireless debugging page and complete pairing;
+   · After pairing succeeds, return to VoiceRoute and tap "Connect and Continue" again to complete the connection.
+3. Select the audio source:
+   · Select "App", then choose the app whose sound you want to capture;
+   · Or select "File", then choose a local audio file.
+4. Adjust as needed in "Settings":
+   · Match sample rate;
+   · Match channels;
+   · Output format;
+   · Simultaneous speaker playback;
+   · Microphone voice capture;
+   · Theme and language.
+5. After tapping Start, open the target app that needs to use the microphone and set its microphone input to the system microphone (VoiceRoute's virtual microphone channel).
+
+Recording policies vary across phone systems and target apps; if the target app does not recognize the virtual microphone, first confirm that the permission provider has been successfully activated, then check the target app's recording source settings.
+
+---
+
+4. Main Permissions
+
+Permission Purpose
+RECORD_AUDIO Microphone voice capture
+CAPTURE_AUDIO_OUTPUT Capture app/system audio
+MODIFY_AUDIO_ROUTING Audio routing and virtual microphone-related processing
+FOREGROUND_SERVICE Keep audio playback and routing running in the foreground
+FOREGROUND_SERVICE_MEDIA_PLAYBACK Media playback foreground service
+FOREGROUND_SERVICE_MICROPHONE Background voice capture foreground service
+POST_NOTIFICATIONS Display playback/pairing notifications
+INTERNET, ACCESS_NETWORK_STATE Wireless debugging and local ADB connection
+QUERY_ALL_PACKAGES Display the list of selectable audio source apps
+moe.shizuku.manager.permission.API_V23 Communicate with Shizuku
+
+---
+
+5. Privacy and Usage Boundaries
+
+· Audio capture, mixing, and virtual microphone writing are all performed locally on the device and do not rely on cloud audio services.
+· The app has no account system, and audio is not actively uploaded to remote servers.
+· Network permissions are mainly used for wireless debugging pairing and local ADB connections.
+· Please use the audio routing feature only on devices, apps, and audio content that you own or are authorized to use.
+· Please comply with local laws and regulations as well as the terms of service of target apps, and do not use this tool for unauthorized recording, impersonation, or other illegal purposes.
+
+---
+
+6. FAQ
+
+Q1: Why doesn't it connect automatically after wireless debugging pairing succeeds?
+
+VoiceRoute's pairing and connection are two separate steps: after pairing succeeds, you need to return to the app and tap "Connect and Continue" again. The app will then separately discover the wireless debugging connection port and establish a TLS connection. This way, the pairing phase is only responsible for pairing and will not accidentally trigger the system device picker.
+
+Q2: Why are two ports required in Advanced Options?
+
+The system wireless debugging page shows two different ports:
+
+· Pairing port: Shown in the "Pair device with pairing code" dialog, used for SPAKE2 pairing;
+· Connection port: Shown on the wireless debugging details page, used for ADB TLS connection.
+
+You do not need to fill them in when auto-discovery works normally; you only need to fill them in manually when mDNS is unavailable or auto-discovery fails.
+
+Q3: Why can't I hear my own voice after enabling Microphone Voice Capture?
+
+Please confirm:
+
+1. VoiceRoute has been granted recording permission;
+2. The "Microphone Voice Capture" switch in Settings is turned on;
+3. The app's foreground service has started properly;
+4. The target app is using VoiceRoute's virtual microphone rather than another built-in microphone device.
+
+If the problem persists, you can check logs related to AudioEnhancer and PcmTransferJob via system logs; background microphone and concurrent recording restrictions vary across phone brands.
+
+Q4: Why isn't Dark Mode pure black?
+
+The dark theme uses near-black dark gray #121418, softened gray-white text, and progressively brighter surface colors to reduce visual fatigue caused by a pure black background with high-contrast text, while ensuring text readability.
+
+Q5: Can voice/recording apps use it?
+
+It depends on the recording source used by the target app and the system audio policy. VoiceRoute creates a virtual microphone channel, but some apps may force the use of a specific microphone or enable hardware audio processing; in such cases, you need to adjust the recording source in the target app or system settings.
+
+---
+
+7. Version Information
+
+· Software name: VoiceRoute
+· Current version: 2.0
+· App package name: com.zhuansheng.app
+· Minimum system: Android 12 (API 31)
+· Target SDK: 36
+· Main technologies: Kotlin / Jetpack Compose, Android Media3 (ExoPlayer), AudioRecord / AudioTrack, ADB protocol, Shizuku, SPAKE2 native pairing library
